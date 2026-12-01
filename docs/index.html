@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallison Araujo (@WallisonWS) — Interactive 3D Engineering Hub</title>
+  <meta name="description" content="Systems Analyst and open-source builder. Interactive Three.js hub showcasing local-first tools for AI security, multi-cloud IAM, SRE, and data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: rgba(17, 17, 21, 0.72);
+      --surface-solid: #111115;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --ink: #fafafa;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 68% 42%, rgba(56, 189, 248, 0.09) 0%, transparent 48%),
+        radial-gradient(circle at 22% 78%, rgba(255, 255, 255, 0.03) 0%, transparent 42%);
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 92%);
+      z-index: 0;
+    }
+
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      cursor: grab;
+    }
+    #stage:active { cursor: grabbing; }
+
+    /* Interactive Chrome */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 32px;
+      pointer-events: none;
+    }
+    .topbar > * { pointer-events: auto; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    }
+    .brand span.handle {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--dim);
+      font-size: 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      padding: 5px;
+      border-radius: 999px;
+    }
+    .nav-links a, .nav-links button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+    .nav-links a:hover, .nav-links button:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nav-links .lang-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink);
+      border-left: 1px solid var(--border);
+      border-radius: 0 999px 999px 0;
+      padding-left: 14px;
+    }
+
+    /* Editorial Inspector Panel */
+    .inspector {
+      position: fixed;
+      left: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(410px, calc(100vw - 48px));
+      z-index: 8;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      border-radius: 16px;
+      padding: 26px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      pointer-events: auto;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .inspector h1 {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .inspector p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .meta-tags span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #d4d4d8;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-strong);
+    }
+
+    .hint-line {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--dim);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Bottom Dock */
+    .dock {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      padding: 5px;
+      border-radius: 999px;
+      max-width: calc(100vw - 32px);
+      overflow-x: auto;
+    }
+    .dock button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+    .dock button:hover { color: var(--ink); }
+    .dock button.active {
+      background: rgba(255, 255, 255, 0.11);
+      color: var(--ink);
+    }
+    .dock button.catalog-trigger {
+      color: var(--accent);
+      border-left: 1px solid var(--border);
+      border-radius: 0 999px 999px 0;
+      margin-left: 2px;
+      padding-left: 14px;
+    }
+
+    /* Slide-out Searchable 22-Tool Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      bottom: 16px;
+      width: min(520px, calc(100vw - 32px));
+      z-index: 21;
+      background: #0d0d11;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(calc(100% + 24px));
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .drawer-head h2 {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .drawer-close {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .drawer-close:hover { color: var(--ink); }
+
+    .drawer-search {
+      width: 100%;
+      background: #070709;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .drawer-search:focus { border-color: var(--accent); }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .group-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      margin: 14px 0 8px;
+    }
+    .tool-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      margin-bottom: 8px;
+    }
+    .tool-row:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.04); }
+    .tool-name {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .tool-desc {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .tool-links {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .tool-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .tool-links a:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero Clean Capture Mode (?hero=1) */
+    .hero-overlay { display: none; }
+
+    body.hero-mode .topbar,
+    body.hero-mode .inspector,
+    body.hero-mode .dock,
+    body.hero-mode .drawer-backdrop,
+    body.hero-mode .drawer {
+      display: none !important;
+    }
+    body.hero-mode::before {
+      background:
+        radial-gradient(circle at 77% 50%, rgba(56, 189, 248, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.035) 0%, transparent 40%);
+    }
+    body.hero-mode .hero-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 44px 56px;
+      max-width: 740px;
+      pointer-events: none;
+    }
+    body.hero-mode .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    body.hero-mode .hero-title {
+      font-size: 33px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 12px;
+      white-space: nowrap;
+    }
+    body.hero-mode .hero-sub {
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 530px;
+      margin-bottom: 24px;
+    }
+    body.hero-mode .hero-pills {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+      align-items: center;
+    }
+    body.hero-mode .hero-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #d4d4d8;
+      background: rgba(17, 17, 21, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    body.hero-mode .hero-pill.accent {
+      color: var(--ink);
+      border-color: rgba(56, 189, 248, 0.42);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    @media (max-width: 780px) {
+      .topbar { padding: 14px 16px; }
+      .nav-links a:not(.keep-sm) { display: none; }
+      .inspector {
+        left: 16px;
+        right: 16px;
+        top: auto;
+        bottom: 78px;
+        transform: none;
+        width: auto;
+        padding: 18px 20px;
+      }
+      .inspector h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="Interactive Three.js 3D scene"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="https://github.com/WallisonWS" target="_blank" rel="noopener">
+      <span class="brand-dot"></span>
+      <span>Wallison Araujo</span>
+      <span class="handle">@WallisonWS</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary links">
+      <a class="keep-sm" href="https://github.com/WallisonWS" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://wallison-dev.vercel.app/" target="_blank" rel="noopener">Portfolio</a>
+      <a href="https://www.linkedin.com/in/osintpaw/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/sponsors/WallisonWS" target="_blank" rel="noopener">Sponsor</a>
+      <button class="lang-btn" id="langToggle" type="button">PT-BR</button>
+    </nav>
+  </header>
+
+  <aside class="inspector" id="inspector">
+    <div class="eyebrow" id="cardEyebrow">SYSTEMS ANALYST · OPEN SOURCE</div>
+    <h1 id="cardTitle">Local-first software for AI security, cloud IAM, and data.</h1>
+    <p id="cardDesc">Systems Analyst in Brazil with hands-on infrastructure roots. Outside work, I build free, zero-telemetry developer and security utilities.</p>
+    <div class="meta-tags" id="cardTags"></div>
+    <div class="actions" id="cardActions"></div>
+    <div class="hint-line">
+      <span id="hintLeft">Drag to orbit · Click any 3D node</span>
+      <span id="engineBadge">Three.js WebGL</span>
+    </div>
+  </aside>
+
+  <div class="dock" role="tablist" aria-label="Featured projects">
+    <button class="active" data-node="overview" type="button">Overview</button>
+    <button data-node="headroom" type="button">Headroom Shield</button>
+    <button data-node="cloudiam" type="button">Cloud IAM</button>
+    <button data-node="aegis" type="button">Aegis Guard</button>
+    <button data-node="sqlbi" type="button">SQL &amp; BI</button>
+    <button class="catalog-trigger" id="openCatalogBtn" type="button">All 22 Tools ↗</button>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <section class="drawer" id="drawer" aria-label="All 22 open-source tools">
+    <div class="drawer-head">
+      <h2 id="drawerHeading">22 Live Multilingual Tools (EN / PT-BR / ES)</h2>
+      <button class="drawer-close" id="closeDrawerBtn" type="button" aria-label="Close">×</button>
+    </div>
+    <input class="drawer-search" id="drawerSearch" type="search" placeholder="Filter by keyword, e.g. SQL, GCP, OWASP, PIX, Docker..." />
+    <div class="drawer-list" id="drawerList"></div>
+  </section>
+
+  <!-- Minimal Hero Capture Mode (?hero=1) -->
+  <section class="hero-overlay" aria-hidden="true">
+    <div class="hero-eyebrow" id="heroEyebrow">WALLISON ARAUJO  /  @WALLISONWS</div>
+    <h1 class="hero-title" id="heroTitle">Systems Analyst &amp; Open-Source Builder</h1>
+    <p class="hero-sub" id="heroSub">Hands-on infrastructure roots in Brazil. Building local-first, zero-telemetry tools for AI security, multi-cloud IAM, and data.</p>
+    <div class="hero-pills">
+      <span class="hero-pill accent" id="heroPillPrimary">Interactive Three.js 3D Hub ↗</span>
+      <span class="hero-pill" id="heroPillCount">22 Live Tools</span>
+      <span class="hero-pill">Python · TypeScript · Go · SQL</span>
+    </div>
+  </section>
+
+  <script type="module">
+    const params = new URLSearchParams(window.location.search);
+    const isHero = params.get('hero') === '1';
+    const isFreeze = params.get('freeze') === '1';
+    let lang = params.get('lang') === 'pt' ? 'pt' : 'en';
+    if (isHero) document.body.classList.add('hero-mode');
+
+    const NODES = {
+      overview: {
+        en: {
+          eyebrow: 'SYSTEMS ANALYST · @WALLISONWS',
+          title: 'Local-first tools for AI security, cloud IAM, and data.',
+          desc: 'Systems Analyst working in healthcare/diagnostic medicine in Brazil, ADS graduate and Software Engineering postgrad student. Outside work, I maintain 22 free browser apps and zero-dependency CLIs.',
+          tags: ['Python · TypeScript · Go', 'GCP & Microsoft Azure', 'Zero Telemetry', '22 Live Apps'],
+          primaryLabel: 'Explore 22 Tools',
+          primaryAction: 'catalog',
+          secondaryLabel: 'GitHub Profile ↗',
+          secondaryUrl: 'https://github.com/WallisonWS'
+        },
+        pt: {
+          eyebrow: 'ANALISTA DE SISTEMAS · @WALLISONWS',
+          title: 'Ferramentas locais para segurança de IA, cloud e dados.',
+          desc: 'Analista de Sistemas na área de medicina diagnóstica no Brasil, formado em ADS e pós-graduando em Engenharia de Software. No tempo livre mantenho 22 aplicações web gratuitas e CLIs sem rastreamento.',
+          tags: ['Python · TypeScript · Go', 'GCP & Microsoft Azure', 'Zero Telemetria', '22 Apps Ao Vivo'],
+          primaryLabel: 'Explorar 22 Ferramentas',
+          primaryAction: 'catalog',
+          secondaryLabel: 'Perfil no GitHub ↗',
+          secondaryUrl: 'https://github.com/WallisonWS'
+        }
+      },
+      headroom: {
+        orbitIndex: 0,
+        color: '#38bdf8',
+        en: {
+          eyebrow: 'AI SYSTEMS & MCP · v1.1.0',
+          title: 'Headroom Shield',
+          desc: 'Compresses bulky JSON arrays, logs, and RAG chunks by 60–95% before they reach LLMs using SQLite WAL CCR, a Stage-0 OWASP prompt-injection shield, and a standalone MCP server.',
+          tags: ['60–95% Token Savings', 'SQLite WAL CCR', 'MCP Server', 'Gemini & Azure AI'],
+          primaryLabel: 'Open Live Studio ↗',
+          primaryUrl: 'https://wallisonws.github.io/headroom-shield/',
+          secondaryLabel: 'Source Code ↗',
+          secondaryUrl: 'https://github.com/WallisonWS/headroom-shield'
+        },
+        pt: {
+          eyebrow: 'SISTEMAS DE IA & MCP · v1.1.0',
+          title: 'Headroom Shield',
+          desc: 'Comprime JSON, logs e chunks RAG em 60–95% antes de chegar ao LLM com CCR em SQLite WAL, escudo OWASP contra Prompt Injection, cofre LGPD e servidor MCP sem dependências.',
+          tags: ['60–95% Menos Tokens', 'SQLite WAL CCR', 'Servidor MCP', 'Gemini & Azure AI'],
+          primaryLabel: 'Abrir Studio ↗',
+          primaryUrl: 'https://wallisonws.github.io/headroom-shield/',
+          secondaryLabel: 'Código-Fonte ↗',
+          secondaryUrl: 'https://github.com/WallisonWS/headroom-shield'
+        }
+      },
+      cloudiam: {
+        orbitIndex: 1,
+        color: '#60a5fa',
+        en: {
+          eyebrow: 'MULTI-CLOUD IAM · v1.0.0',
+          title: 'Cloud IAM Zero-Trust',
+          desc: 'Audits GCP, Microsoft Azure Entra/RBAC, and AWS IAM policies for privilege escalation paths and generates ready-to-deploy Sentinel KQL, Google SecOps YARA-L 2.0, Azure Bicep, and Terraform.',
+          tags: ['Google Cloud IAM', 'Microsoft Azure', 'Sentinel KQL & YARA-L', 'Bicep & Terraform'],
+          primaryLabel: 'Launch Studio ↗',
+          primaryUrl: 'https://wallisonws.github.io/cloud-iam-zero-trust/',
+          secondaryLabel: 'Source Code ↗',
+          secondaryUrl: 'https://github.com/WallisonWS/cloud-iam-zero-trust'
+        },
+        pt: {
+          eyebrow: 'IAM MULTI-CLOUD · v1.0.0',
+          title: 'Cloud IAM Zero-Trust',
+          desc: 'Audita políticas de GCP, Microsoft Azure e AWS contra escalação de privilégios e exporta regras prontas de Microsoft Sentinel KQL, Google SecOps YARA-L 2.0, Bicep e Terraform.',
+          tags: ['Google Cloud IAM', 'Microsoft Azure', 'Sentinel KQL & YARA-L', 'Bicep & Terraform'],
+          primaryLabel: 'Abrir Studio ↗',
+          primaryUrl: 'https://wallisonws.github.io/cloud-iam-zero-trust/',
+          secondaryLabel: 'Código-Fonte ↗',
+          secondaryUrl: 'https://github.com/WallisonWS/cloud-iam-zero-trust'
+        }
+      },
+      aegis: {
+        orbitIndex: 2,
+        color: '#c084fc',
+        en: {
+          eyebrow: 'AI SECURITY · v2.0.0',
+          title: 'Aegis LLM Guard',
+          desc: 'Interactive OWASP Top 10 for LLM firewall with a client-side reversible PII/LGPD redaction vault designed for Gemini, Vertex AI, and autonomous agent workflows.',
+          tags: ['OWASP LLM Top 10', 'Reversible PII Vault', 'Python & JS SDK', 'Offline Playground'],
+          primaryLabel: 'Open Playground ↗',
+          primaryUrl: 'https://wallisonws.github.io/aegis-llm-guard/',
+          secondaryLabel: 'Source Code ↗',
+          secondaryUrl: 'https://github.com/WallisonWS/aegis-llm-guard'
+        },
+        pt: {
+          eyebrow: 'SEGURANÇA DE IA · v2.0.0',
+          title: 'Aegis LLM Guard',
+          desc: 'Firewall OWASP Top 10 para LLMs com cofre reversível local para mascarar dados pessoais (LGPD/PII) antes de enviar prompts para Gemini, Vertex AI ou agentes autônomos.',
+          tags: ['OWASP LLM Top 10', 'Cofre LGPD/PII', 'SDK Python & JS', 'Playground Offline'],
+          primaryLabel: 'Abrir Playground ↗',
+          primaryUrl: 'https://wallisonws.github.io/aegis-llm-guard/',
+          secondaryLabel: 'Código-Fonte ↗',
+          secondaryUrl: 'https://github.com/WallisonWS/aegis-llm-guard'
+        }
+      },
+      sqlbi: {
+        orbitIndex: 3,
+        color: '#34d399',
+        en: {
+          eyebrow: 'DATA & ANALYTICS · LOCAL BROWSER ENGINE',
+          title: 'SQL Sandbox & DataSense BI',
+          desc: 'Drop any CSV or JSON locally in the browser to execute live SQL (SELECT, WHERE, GROUP BY, SUM, AVG) and build instant Pivot tables and KPI charts with zero file uploads.',
+          tags: ['Browser SQL Engine', 'Zero File Upload', 'Pivot & KPIs', 'EN / PT-BR / ES'],
+          primaryLabel: 'Open SQL Sandbox ↗',
+          primaryUrl: 'https://wallisonws.github.io/sql-sandbox-studio/',
+          secondaryLabel: 'Open DataSense BI ↗',
+          secondaryUrl: 'https://wallisonws.github.io/datasense-bi/'
+        },
+        pt: {
+          eyebrow: 'DADOS & ANALYTICS · MOTOR LOCAL',
+          title: 'SQL Sandbox & DataSense BI',
+          desc: 'Arraste qualquer CSV ou JSON direto no navegador para rodar queries SQL reais (SELECT, GROUP BY, SUM, AVG) e gerar tabelas dinâmicas e KPIs sem enviar seus arquivos para nenhum servidor.',
+          tags: ['SQL no Navegador', 'Zero Upload', 'Tabela Dinâmica', 'EN / PT-BR / ES'],
+          primaryLabel: 'Abrir SQL Sandbox ↗',
+          primaryUrl: 'https://wallisonws.github.io/sql-sandbox-studio/',
+          secondaryLabel: 'Abrir DataSense BI ↗',
+          secondaryUrl: 'https://wallisonws.github.io/datasense-bi/'
+        }
+      }
+    };
+
+    const CATALOG = [
+      {
+        groupEn: 'AI Security & LLM Defense',
+        groupPt: 'Segurança de IA & Defesa LLM',
+        items: [
+          { name: 'headroom-shield', descEn: 'LLM context compressor (60-95%) + OWASP/PII shield, SQLite CCR & MCP server.', descPt: 'Compressor de contexto LLM (60-95%) + escudo OWASP/PII, CCR SQLite & MCP.', demo: 'https://wallisonws.github.io/headroom-shield/', repo: 'https://github.com/WallisonWS/headroom-shield' },
+          { name: 'aegis-llm-guard', descEn: 'OWASP LLM Top 10 prompt-injection firewall & reversible PII vault.', descPt: 'Firewall OWASP LLM Top 10 & cofre reversível LGPD/PII.', demo: 'https://wallisonws.github.io/aegis-llm-guard/', repo: 'https://github.com/WallisonWS/aegis-llm-guard' },
+          { name: 'mcp-sentinel-firewall', descEn: 'Zero-trust MCP server auditor: tool poisoning, rug-pull SHA-256 & SSRF.', descPt: 'Auditor Zero-Trust para servidores MCP: tool-poisoning, SHA-256 e SSRF.', demo: 'https://wallisonws.github.io/mcp-sentinel-firewall/', repo: 'https://github.com/WallisonWS/mcp-sentinel-firewall' },
+          { name: 'rag-poison-guard', descEn: 'RAG & Vector DB sanitizer against invisible Unicode tags & BiDi Trojans.', descPt: 'Sanitizador RAG contra caracteres invisíveis Unicode & BiDi Trojans.', demo: 'https://wallisonws.github.io/rag-poison-guard/', repo: 'https://github.com/WallisonWS/rag-poison-guard' },
+          { name: 'ai-code-sec-scanner', descEn: 'Multi-file SAST (22 CWE rules) with PR Markdown & SARIF v2.1.0 export.', descPt: 'Scanner SAST multi-arquivo (22 regras CWE) com exportação SARIF v2.1.0.', demo: 'https://wallisonws.github.io/ai-code-sec-scanner/', repo: 'https://github.com/WallisonWS/ai-code-sec-scanner' },
+          { name: 'slopsquat-guard', descEn: 'Detects hallucinated npm/PyPI dependencies & malicious postinstall scripts.', descPt: 'Defesa contra alucinação de pacotes (Slopsquatting) e postinstall malicioso.', demo: 'https://wallisonws.github.io/slopsquat-guard/', repo: 'https://github.com/WallisonWS/slopsquat-guard' },
+          { name: 'deepfake-phish-shield', descEn: 'Punycode homograph spoofing, typosquatting & SPF/DKIM/DMARC analyzer.', descPt: 'Detector de homograph/Punycode, typosquatting & auditor SPF/DKIM/DMARC.', demo: 'https://wallisonws.github.io/deepfake-phish-shield/', repo: 'https://github.com/WallisonWS/deepfake-phish-shield' },
+          { name: 'ai-bot-defense', descEn: 'Honeypots, adaptive rate limiters & WAF/Nginx/FastAPI rules vs AI bots.', descPt: 'Honeypots, rate limiter e regras WAF/Nginx/FastAPI contra bots de IA.', demo: 'https://wallisonws.github.io/ai-bot-defense/', repo: 'https://github.com/WallisonWS/ai-bot-defense' }
+        ]
+      },
+      {
+        groupEn: 'Cloud, SRE & Zero-Trust Infrastructure',
+        groupPt: 'Cloud, SRE & Infraestrutura Zero-Trust',
+        items: [
+          { name: 'cloud-iam-zero-trust', descEn: 'GCP, Azure Entra/RBAC & AWS IAM auditor + Sentinel KQL & YARA-L export.', descPt: 'Auditor IAM GCP, Azure & AWS + exportação Sentinel KQL & Chronicle YARA-L.', demo: 'https://wallisonws.github.io/cloud-iam-zero-trust/', repo: 'https://github.com/WallisonWS/cloud-iam-zero-trust' },
+          { name: 'sre-osv-sentinel', descEn: 'Google SRE multi-burn-rate SLO PromQL generator + live api.osv.dev scanner.', descPt: 'Gerador SLO PromQL Google SRE + scanner em tempo real na API api.osv.dev.', demo: 'https://wallisonws.github.io/sre-osv-sentinel/', repo: 'https://github.com/WallisonWS/sre-osv-sentinel' },
+          { name: 'k8s-zero-trust-lab', descEn: 'Kubernetes NetworkPolicy generator & CIS Pod Security YAML auditor.', descPt: 'Gerador visual de Kubernetes NetworkPolicy & auditor CIS Pod Security.', demo: 'https://wallisonws.github.io/k8s-zero-trust-lab/', repo: 'https://github.com/WallisonWS/k8s-zero-trust-lab' },
+          { name: 'devsecops-toolkit', descEn: '18-in-1 suite: FortiGate/pfSense/MikroTik, CIDR, JWT, SHA-256 & PIX EMV.', descPt: 'Suíte 18-em-1: Firewall Transpiler, CIDR, JWT, SHA-256 & Kit Brasil PIX.', demo: 'https://wallisonws.github.io/devsecops-toolkit/', repo: 'https://github.com/WallisonWS/devsecops-toolkit' },
+          { name: 'passvault-audit', descEn: 'Live RFC 6238 TOTP 2FA debugger, GPU crack estimator & Diceware generator.', descPt: 'Debugger 2FA TOTP (RFC 6238), estimador GPU & gerador Diceware offline.', demo: 'https://wallisonws.github.io/passvault-audit/', repo: 'https://github.com/WallisonWS/passvault-audit' },
+          { name: 'netguard-audit', descEn: 'TLS & HTTP security headers grader, Git secret audit & HTML reports.', descPt: 'Auditor TLS & HTTP headers (A+ a F), scanner de segredos Git e relatórios.', demo: 'https://wallisonws.github.io/netguard-audit/', repo: 'https://github.com/WallisonWS/netguard-audit' },
+          { name: 'zero-leak-env', descEn: '.env entropy scanner & converter to .env.example, K8s Secrets & gh CLI.', descPt: 'Auditor de entropia .env + conversor para Kubernetes Secret e gh secret.', demo: 'https://wallisonws.github.io/zero-leak-env/', repo: 'https://github.com/WallisonWS/zero-leak-env' }
+        ]
+      },
+      {
+        groupEn: 'Data, Systems & Developer Utilities',
+        groupPt: 'Dados, Sistemas & Produtividade Dev',
+        items: [
+          { name: 'sql-sandbox-studio', descEn: 'Drop CSV/JSON and execute live SQL SELECT / GROUP BY queries locally.', descPt: 'Arraste CSV/JSON e rode queries SQL reais direto no navegador.', demo: 'https://wallisonws.github.io/sql-sandbox-studio/', repo: 'https://github.com/WallisonWS/sql-sandbox-studio' },
+          { name: 'datasense-bi', descEn: 'Zero-upload browser BI dashboard with KPIs, Pivot tables & charts.', descPt: 'Dashboard BI local com KPIs, Tabela Dinâmica (Pivot) e gráficos.', demo: 'https://wallisonws.github.io/datasense-bi/', repo: 'https://github.com/WallisonWS/datasense-bi' },
+          { name: 'api-blueprint-studio', descEn: 'JSON to OpenAPI 3.1 YAML, Zod, Pydantic v2, Go Structs & HMAC webhooks.', descPt: 'JSON para OpenAPI 3.1, TypeScript Zod, Pydantic v2, Go & webhooks HMAC.', demo: 'https://wallisonws.github.io/api-blueprint-studio/', repo: 'https://github.com/WallisonWS/api-blueprint-studio' },
+          { name: 'git-ops-commander', descEn: 'Git recovery wizard (reflog, secret scrub, detached HEAD) & .gitignore.', descPt: 'Assistente de resgate Git (reflog, limpar segredos, HEAD) e .gitignore.', demo: 'https://wallisonws.github.io/git-ops-commander/', repo: 'https://github.com/WallisonWS/git-ops-commander' },
+          { name: 'pixelcraft-studio', descEn: 'HD code screenshots, local WebP/PNG optimizer & WCAG 2.1 contrast checker.', descPt: 'Screenshots HD de código, compressor WebP/PNG local e contraste WCAG.', demo: 'https://wallisonws.github.io/pixelcraft-studio/', repo: 'https://github.com/WallisonWS/pixelcraft-studio' },
+          { name: 'markflow-studio', descEn: 'Split Markdown editor with ATS resume, README & RFC templates + PDF.', descPt: 'Editor Markdown com templates de Currículo Tech ATS, README e export PDF.', demo: 'https://wallisonws.github.io/markflow-studio/', repo: 'https://github.com/WallisonWS/markflow-studio' },
+          { name: 'quickbox-tools', descEn: 'EMV PIX QR (CRC16), invoice PDF, USD-BRL PJ simulator & Pomodoro.', descPt: 'QR Code PIX oficial (CRC16), orçamento PDF, simulador USD-BRL & Pomodoro.', demo: 'https://wallisonws.github.io/quickbox-tools/', repo: 'https://github.com/WallisonWS/quickbox-tools' }
+        ]
+      }
+    ];
+
+    let activeNode = 'overview';
+
+    function renderUI() {
+      const heroEyebrow = document.getElementById('heroEyebrow');
+      const heroTitle = document.getElementById('heroTitle');
+      const heroSub = document.getElementById('heroSub');
+      const heroPillPrimary = document.getElementById('heroPillPrimary');
+      const heroPillCount = document.getElementById('heroPillCount');
+      if (lang === 'pt') {
+        heroEyebrow.textContent = 'WALLISON ARAUJO  /  @WALLISONWS';
+        heroTitle.textContent = 'Analista de Sistemas & Open Source';
+        heroSub.textContent = 'Base prática em infraestrutura no Brasil. Criando ferramentas locais e gratuitas para segurança de IA, cloud IAM e dados.';
+        heroPillPrimary.textContent = 'Abrir Hub 3D em Three.js ↗';
+        heroPillCount.textContent = '22 Ferramentas Ao Vivo';
+      } else {
+        heroEyebrow.textContent = 'WALLISON ARAUJO  /  @WALLISONWS';
+        heroTitle.textContent = 'Systems Analyst & Open-Source Builder';
+        heroSub.textContent = 'Hands-on infrastructure roots in Brazil. Building local-first, zero-telemetry tools for AI security, multi-cloud IAM, and data.';
+        heroPillPrimary.textContent = 'Interactive Three.js 3D Hub ↗';
+        heroPillCount.textContent = '22 Live Tools';
+      }
+
+      document.getElementById('langToggle').textContent = lang === 'en' ? 'PT-BR' : 'EN';
+      document.getElementById('openCatalogBtn').textContent = lang === 'en' ? 'All 22 Tools ↗' : 'Todas as 22 ↗';
+      document.getElementById('drawerHeading').textContent = lang === 'en' ? '22 Live Multilingual Tools (EN / PT-BR / ES)' : '22 Ferramentas Trilíngues Ao Vivo (PT-BR / EN / ES)';
+      document.getElementById('drawerSearch').placeholder = lang === 'en' ? 'Filter by keyword, e.g. SQL, GCP, OWASP, PIX, Docker...' : 'Filtrar por palavra-chave, ex.: SQL, GCP, OWASP, PIX, Docker...';
+      document.getElementById('hintLeft').textContent = lang === 'en' ? 'Drag to orbit · Click any 3D node' : 'Arraste para girar · Clique nos nós 3D';
+
+      const nodeData = NODES[activeNode][lang];
+      document.getElementById('cardEyebrow').textContent = nodeData.eyebrow;
+      document.getElementById('cardTitle').textContent = nodeData.title;
+      document.getElementById('cardDesc').textContent = nodeData.desc;
+
+      const tagsEl = document.getElementById('cardTags');
+      tagsEl.innerHTML = nodeData.tags.map(t => `<span>${t}</span>`).join('');
+
+      const actionsEl = document.getElementById('cardActions');
+      actionsEl.innerHTML = '';
+      if (nodeData.primaryAction === 'catalog') {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn-primary';
+        b.textContent = nodeData.primaryLabel;
+        b.addEventListener('click', openDrawer);
+        actionsEl.appendChild(b);
+      } else {
+        const a1 = document.createElement('a');
+        a1.className = 'btn-primary';
+        a1.href = nodeData.primaryUrl;
+        a1.target = '_blank';
+        a1.rel = 'noopener';
+        a1.textContent = nodeData.primaryLabel;
+        actionsEl.appendChild(a1);
+      }
+      const a2 = document.createElement('a');
+      a2.className = 'btn-secondary';
+      a2.href = nodeData.secondaryUrl;
+      a2.target = '_blank';
+      a2.rel = 'noopener';
+      a2.textContent = nodeData.secondaryLabel;
+      actionsEl.appendChild(a2);
+
+      document.querySelectorAll('.dock button[data-node]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.node === activeNode);
+      });
+
+      renderCatalogList();
+    }
+
+    function renderCatalogList() {
+      const q = document.getElementById('drawerSearch').value.trim().toLowerCase();
+      const list = document.getElementById('drawerList');
+      let html = '';
+      for (const grp of CATALOG) {
+        const filtered = grp.items.filter(it => {
+          const text = `${it.name} ${it.descEn} ${it.descPt}`.toLowerCase();
+          return !q || text.includes(q);
+        });
+        if (!filtered.length) continue;
+        html += `<div class="group-title">${lang === 'en' ? grp.groupEn : grp.groupPt}</div>`;
+        for (const it of filtered) {
+          html += `
+            <div class="tool-row">
+              <div>
+                <div class="tool-name">${it.name}</div>
+                <div class="tool-desc">${lang === 'en' ? it.descEn : it.descPt}</div>
+              </div>
+              <div class="tool-links">
+                <a href="${it.demo}" target="_blank" rel="noopener">Live</a>
+                <a href="${it.repo}" target="_blank" rel="noopener">Repo</a>
+              </div>
+            </div>`;
+        }
+      }
+      list.innerHTML = html || `<p style="color:#71717a;font-size:13px;padding:12px 0;">${lang === 'en' ? 'No matching tools.' : 'Nenhuma ferramenta encontrada.'}</p>`;
+    }
+
+    function openDrawer() {
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('drawerBackdrop').classList.add('open');
+    }
+    function closeDrawer() {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('drawerBackdrop').classList.remove('open');
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      lang = lang === 'en' ? 'pt' : 'en';
+      renderUI();
+    });
+    document.getElementById('openCatalogBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+    document.getElementById('drawerSearch').addEventListener('input', renderCatalogList);
+
+    document.querySelectorAll('.dock button[data-node]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeNode = btn.dataset.node;
+        renderUI();
+      });
+    });
+
+    renderUI();
+
+    // --- Three.js Scene + Safe 2D Projection Fallback ---
+    const canvas = document.getElementById('stage');
+
+    function start2DFallback() {
+      document.body.dataset.engine = 'canvas-fallback';
+      document.getElementById('engineBadge').textContent = '3D Canvas Projection';
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      const phi = (1 + Math.sqrt(5)) / 2;
+      const rawVerts = [
+        [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+        [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+        [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
+      ].map(v => {
+        const len = Math.hypot(...v);
+        return v.map(c => c / len);
+      });
+      const edges = [];
+      for (let i = 0; i < rawVerts.length; i++) {
+        for (let j = i + 1; j < rawVerts.length; j++) {
+          const d = Math.hypot(rawVerts[i][0] - rawVerts[j][0], rawVerts[i][1] - rawVerts[j][1], rawVerts[i][2] - rawVerts[j][2]);
+          if (d < 1.15) edges.push([i, j]);
+        }
+      }
+
+      let rx = 0.42, ry = 0.65;
+      function frame() {
+        if (!isHero) ry += 0.004;
+        ctx.clearRect(0, 0, w, h);
+        const cx = isHero ? w * 0.78 : (w > 900 ? w * 0.67 : w * 0.5);
+        const cy = h * 0.48;
+        const scale = Math.min(w, h) * (isHero ? 0.42 : 0.27);
+        const crx = Math.cos(rx), srx = Math.sin(rx);
+        const cry = Math.cos(ry), sry = Math.sin(ry);
+        const proj = rawVerts.map(([x, y, z]) => {
+          const x1 = x * cry - z * sry;
+          const z1 = x * sry + z * cry;
+          const y2 = y * crx - z1 * srx;
+          const z2 = y * srx + z1 * crx;
+          const p = 3.6 / (3.6 - z2);
+          return [cx + x1 * scale * p, cy + y2 * scale * p, z2];
+        });
+        ctx.lineWidth = 1.3;
+        for (const [a, b] of edges) {
+          const avgZ = (proj[a][2] + proj[b][2]) * 0.5;
+          ctx.strokeStyle = `rgba(56, 189, 248, ${(0.18 + (avgZ + 1) * 0.25).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.moveTo(proj[a][0], proj[a][1]);
+          ctx.lineTo(proj[b][0], proj[b][1]);
+          ctx.stroke();
+        }
+        if (!isHero) requestAnimationFrame(frame);
+      }
+      frame();
+    }
+
+    try {
+      const THREE = await import('three');
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+        preserveDrawingBuffer: true
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0.15, isHero ? 6.6 : 7.6);
+
+      // Studio three-point lighting
+      scene.add(new THREE.AmbientLight(0xd4d4d8, 0.65));
+      const keyLight = new THREE.DirectionalLight(0x7dd3fc, 2.1);
+      keyLight.position.set(4.5, 5.0, 5.5);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xfafafa, 1.35);
+      rimLight.position.set(-5.0, -3.0, 3.0);
+      scene.add(rimLight);
+
+      const fillPoint = new THREE.PointLight(0x38bdf8, 1.8, 16);
+      fillPoint.position.set(1.8, 1.5, 3.2);
+      scene.add(fillPoint);
+
+      // Sculpture hierarchy
+      const root = new THREE.Group();
+      scene.add(root);
+
+      const positionRoot = () => {
+        if (isHero) {
+          root.position.set(2.92, 0.0, 0);
+          root.scale.setScalar(0.88);
+        } else if (window.innerWidth > 900) {
+          root.position.set(1.65, 0.08, 0);
+          root.scale.setScalar(1.0);
+        } else {
+          root.position.set(0, 0.95, 0);
+          root.scale.setScalar(0.74);
+        }
+      };
+      positionRoot();
+
+      // Inner faceted obsidian core
+      const coreGeo = new THREE.IcosahedronGeometry(1.18, 1);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: 0x18181f,
+        metalness: 0.78,
+        roughness: 0.24,
+        flatShading: true
+      });
+      const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+      root.add(coreMesh);
+
+      // Precision wireframe shell
+      const wireGeo = new THREE.IcosahedronGeometry(1.44, 1);
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: 0x94a3b8,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.36
+      });
+      const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+      root.add(wireMesh);
+
+      // Crisp architectural cyan geodesic outer cage
+      const cageEdges = new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.74, 0));
+      const cageMat = new THREE.LineBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.42
+      });
+      const cageLines = new THREE.LineSegments(cageEdges, cageMat);
+      root.add(cageLines);
+
+      // Dual architectural orbital rings
+      const ring1 = new THREE.Mesh(
+        new THREE.TorusGeometry(2.26, 0.011, 14, 128),
+        new THREE.MeshBasicMaterial({ color: 0xe4e4e7, transparent: true, opacity: 0.24 })
+      );
+      ring1.rotation.set(1.12, 0.38, 0);
+      root.add(ring1);
+
+      const ring2 = new THREE.Mesh(
+        new THREE.TorusGeometry(2.74, 0.008, 12, 128),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22 })
+      );
+      ring2.rotation.set(-0.68, 0.85, 0.25);
+      root.add(ring2);
+
+      // Ambient spatial field particles
+      const starCount = 380;
+      const positions = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 18;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 11;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 10 - 2;
+      }
+      const starsGeo = new THREE.BufferGeometry();
+      starsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const stars = new THREE.Points(
+        starsGeo,
+        new THREE.PointsMaterial({ color: 0xa1a1aa, size: 0.028, transparent: true, opacity: 0.45 })
+      );
+      scene.add(stars);
+
+      // Interactive Project Nodes on orbit
+      const interactiveMeshes = [];
+      const nodeKeys = ['headroom', 'cloudiam', 'aegis', 'sqlbi'];
+      const nodeAngles = [0.4, 2.0, 3.6, 5.1];
+
+      nodeKeys.forEach((key, idx) => {
+        const cfg = NODES[key];
+        const radius = idx % 2 === 0 ? 2.26 : 2.74;
+        const group = new THREE.Group();
+        const sphere = new THREE.Mesh(
+          new THREE.SphereGeometry(0.115, 24, 24),
+          new THREE.MeshStandardMaterial({
+            color: cfg.color,
+            emissive: cfg.color,
+            emissiveIntensity: 0.45,
+            roughness: 0.2,
+            metalness: 0.3
+          })
+        );
+        sphere.userData = { nodeKey: key };
+        const halo = new THREE.Mesh(
+          new THREE.RingGeometry(0.16, 0.19, 32),
+          new THREE.MeshBasicMaterial({ color: cfg.color, side: THREE.DoubleSide, transparent: true, opacity: 0.45 })
+        );
+        group.add(sphere);
+        group.add(halo);
+        const angle = nodeAngles[idx];
+        const tilt = idx % 2 === 0 ? 0.45 : -0.52;
+        group.position.set(
+          Math.cos(angle) * radius,
+          Math.sin(angle) * radius * Math.sin(tilt),
+          Math.sin(angle) * radius * Math.cos(tilt)
+        );
+        root.add(group);
+        interactiveMeshes.push({ key, sphere, halo, group, radius, angle, tilt });
+      });
+
+      // Deterministic sleek frame for Hero mode / frozen screenshot
+      if (isHero || isFreeze) {
+        coreMesh.rotation.set(0.32, 0.64, 0.14);
+        wireMesh.rotation.set(0.32, 0.64, 0.14);
+        cageLines.rotation.set(-0.22, 0.95, 0.18);
+        root.rotation.set(0.12, -0.18, 0);
+        interactiveMeshes.forEach(item => { item.halo.lookAt(camera.position); });
+        renderer.render(scene, camera);
+        document.body.dataset.engine = 'threejs';
+      } else {
+        document.body.dataset.engine = 'threejs';
+
+        let isDragging = false;
+        let prevX = 0, prevY = 0;
+        let targetRotX = 0.15, targetRotY = -0.2;
+        let mouseX = 0, mouseY = 0;
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+        let downPos = { x: 0, y: 0 };
+
+        canvas.addEventListener('pointerdown', e => {
+          isDragging = true;
+          prevX = e.clientX; prevY = e.clientY;
+          downPos = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener('pointermove', e => {
+          mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+          pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+          pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+
+          if (isDragging) {
+            targetRotY += (e.clientX - prevX) * 0.006;
+            targetRotX += (e.clientY - prevY) * 0.005;
+            prevX = e.clientX; prevY = e.clientY;
+          } else {
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(interactiveMeshes.map(m => m.sphere));
+            canvas.style.cursor = hits.length ? 'pointer' : 'grab';
+          }
+        });
+        window.addEventListener('pointerup', e => {
+          const moved = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+          isDragging = false;
+          if (moved < 6) {
+            pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+            pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(interactiveMeshes.map(m => m.sphere));
+            if (hits.length) {
+              activeNode = hits[0].object.userData.nodeKey;
+              renderUI();
+            }
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          positionRoot();
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+          const t = clock.getElapsedTime();
+          if (!isDragging) targetRotY += 0.0018;
+
+          root.rotation.y += (targetRotY + mouseX * 0.14 - root.rotation.y) * 0.06;
+          root.rotation.x += (targetRotX + mouseY * 0.1 - root.rotation.x) * 0.06;
+
+          coreMesh.rotation.y = t * 0.16;
+          wireMesh.rotation.y = -t * 0.11;
+          cageLines.rotation.z = t * 0.07;
+          ring1.rotation.z = t * 0.12;
+          ring2.rotation.z = -t * 0.09;
+          stars.rotation.y = t * 0.015;
+
+          interactiveMeshes.forEach(item => {
+            const isSelected = activeNode === item.key;
+            const scaleTarget = isSelected ? 1.55 : 1.0;
+            item.group.scale.lerp(new THREE.Vector3(scaleTarget, scaleTarget, scaleTarget), 0.12);
+            item.halo.lookAt(camera.position);
+          });
+
+          renderer.render(scene, camera);
+          requestAnimationFrame(animate);
+        }
+        animate();
+      }
+    } catch (err) {
+      console.warn('Three.js init fallback:', err);
+      start2DFallback();
+    }
+  </script>
+</body>
+</html>

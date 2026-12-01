@@ -1,126 +1,102 @@
 <div align="center">
-
-<a href="https://wallisonws.github.io/headroom-shield/">
-  <img src="assets/hero-banner.svg" width="100%" alt="Wallison Araujo — Engenheiro de Software, Segurança de IA, SRE e Arquitetura Multi-Cloud Zero-Trust" />
-</a>
-
-<p align="center">
-  <a href="README.md"><img src="https://img.shields.io/badge/🇺🇸_Read_in_English-Global_Version-38bdf8?style=flat-square" alt="Read in English" /></a>
-  <a href="README.pt-BR.md"><img src="https://img.shields.io/badge/🇧🇷_Português_(BR)-Ativo-1e293b?style=flat-square" alt="Português Brasil" /></a>
-  <a href="https://wallison-dev.vercel.app/"><img src="https://img.shields.io/badge/🌐_Portfólio-wallison--dev.vercel.app-6366f1?style=flat-square" alt="Portfólio" /></a>
-  <a href="https://wallisonws.github.io/headroom-shield/"><img src="https://img.shields.io/badge/AI_Systems-Headroom_Shield_v1.1-10b981?style=flat-square" alt="Headroom Shield" /></a>
-  <a href="https://wallisonws.github.io/cloud-iam-zero-trust/"><img src="https://img.shields.io/badge/Multi--Cloud_IAM-GCP_|_Azure_|_AWS-0078d4?style=flat-square" alt="Cloud IAM Zero-Trust" /></a>
-  <a href="https://wallisonws.github.io/devsecops-toolkit/"><img src="https://img.shields.io/badge/DevSecOps_Toolkit-18_Ferramentas-0ea5e9?style=flat-square" alt="DevSecOps Toolkit" /></a>
-  <a href="https://www.linkedin.com/in/osintpaw/"><img src="https://img.shields.io/badge/LinkedIn-Conectar-0077B5?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://github.com/sponsors/WallisonWS"><img src="https://img.shields.io/badge/❤️_Patrocinar-Apoiar_OSS-ea4aaa?style=flat-square" alt="Patrocinar WallisonWS" /></a>
-  <a href="mailto:wallisonoficial85@gmail.com"><img src="https://img.shields.io/badge/Email-Contato-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
-</p>
-
+  <a href="https://wallisonws.github.io/WallisonWS/?lang=pt">
+    <img src="assets/hero-threejs-pt.png" width="100%" alt="Wallison Araujo — Hub 3D Interativo em Three.js" />
+  </a>
+  <br /><br />
+  <a href="https://wallisonws.github.io/WallisonWS/?lang=pt"><b>Hub 3D Interativo (Three.js)</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://wallison-dev.vercel.app/">Portfólio</a>
+  &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/osintpaw/">LinkedIn</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/sponsors/WallisonWS">GitHub Sponsors</a>
+  &nbsp;·&nbsp;
+  <a href="README.md">Read in English</a>
 </div>
 
 ---
 
-## 🚀 Principais Sistemas Open-Source (Segurança de IA, Multi-Cloud IAM & Google SRE)
+### Sobre
 
-> **Ferramentas 100% gratuitas, open-source e *Privacy-First* (nenhum dado sai do seu navegador — ideal para LGPD, SOC, Cloud Security e Big Tech).**
+Oi! Eu sou o **Wallison Araujo** (`@WallisonWS`). Hoje atuo como Analista de Sistemas na área de medicina diagnóstica no Brasil. Sou formado em Análise e Desenvolvimento de Sistemas (ADS) e estou cursando pós-graduação em Engenharia de Software.
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <a href="https://github.com/WallisonWS/headroom-shield">
-        <img src="assets/card-headroom.svg" width="100%" alt="Headroom Shield v1.1" />
-      </a>
-      <br/>
-      <a href="https://wallisonws.github.io/headroom-shield/"><b>Abrir Studio de Compressão</b></a> &nbsp;•&nbsp; <a href="https://github.com/WallisonWS/headroom-shield"><b>MCP Server, Gemini &amp; Azure AI</b></a>
-    </td>
-    <td width="50%" align="center">
-      <a href="https://github.com/WallisonWS/cloud-iam-zero-trust">
-        <img src="assets/card-cloud-iam.svg" width="100%" alt="Cloud IAM Zero-Trust" />
-      </a>
-      <br/>
-      <a href="https://wallisonws.github.io/cloud-iam-zero-trust/"><b>Abrir Studio Multi-Cloud</b></a> &nbsp;•&nbsp; <a href="https://github.com/WallisonWS/cloud-iam-zero-trust"><b>Sentinel KQL, YARA-L &amp; IaC</b></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <a href="https://github.com/WallisonWS/aegis-llm-guard">
-        <img src="assets/card-aegis.svg" width="100%" alt="Aegis LLM Guard" />
-      </a>
-      <br/>
-      <a href="https://wallisonws.github.io/aegis-llm-guard/"><b>Abrir Playground OWASP</b></a> &nbsp;•&nbsp; <a href="https://github.com/WallisonWS/aegis-llm-guard"><b>SDK Python &amp; JS</b></a>
-    </td>
-    <td width="50%" align="center">
-      <a href="https://github.com/WallisonWS/sre-osv-sentinel">
-        <img src="assets/card-sre-osv.svg" width="100%" alt="SRE & OSV Sentinel" />
-      </a>
-      <br/>
-      <a href="https://wallisonws.github.io/sre-osv-sentinel/"><b>Console OSV.dev &amp; SLO</b></a> &nbsp;•&nbsp; <a href="https://github.com/WallisonWS/sre-osv-sentinel"><b>CLI Zero-Deps</b></a>
-    </td>
-  </tr>
-</table>
+Antes de migrar para análise de sistemas, passei o dia a dia na linha de frente da infraestrutura de TI administrando firewalls FortiGate e pfSense, switches Aruba, VLANs, Active Directory, redes UniFi e servidores virtualizados. Ter começado pela rede e pelo suporte prático moldou a forma como desenvolvo sistemas hoje: código simples, confiável e com cuidado real com segurança e privacidade (LGPD).
+
+No tempo livre transformo problemas reais de sistemas, dados e segurança em ferramentas open-source gratuitas e sem coleta de dados. Você também pode navegar pelos projetos direto no meu **[Hub 3D em Three.js](https://wallisonws.github.io/WallisonWS/?lang=pt)**.
 
 ---
 
-## 🧩 Catálogo Completo Open-Source (22 Web Apps Trilíngues Ao Vivo — PT-BR / EN / ES)
+### Projetos em Destaque
 
-### 🛡️ Defesa Contra Ataques Hackers de IA, Sistemas LLM & AppSec
-| Projeto | O Que Protege na Prática | App Online |
-| :--- | :--- | :--- |
-| **[headroom-shield](https://github.com/WallisonWS/headroom-shield)** | **Compressor de Contexto LLM Sem Dependências (60–95% menos tokens) + Escudo OWASP/PII**, CCR SQLite WAL, Servidor MCP, Docker CIS & pipelines **Google Gemini / Azure OpenAI**. | [Abrir →](https://wallisonws.github.io/headroom-shield/) |
-| **[aegis-llm-guard](https://github.com/WallisonWS/aegis-llm-guard)** | Firewall **OWASP LLM Top 10** (Prompt Injection) + Cofre Reversível **LGPD/PII** para Gemini, Vertex AI e MCP. | [Abrir →](https://wallisonws.github.io/aegis-llm-guard/) |
-| **[mcp-sentinel-firewall](https://github.com/WallisonWS/mcp-sentinel-firewall)** | Auditor Zero-Trust para agentes de código & servidores MCP: detecta *Tool-Poisoning*, *Rug-Pulls* (SHA-256) e SSRF. | [Abrir →](https://wallisonws.github.io/mcp-sentinel-firewall/) |
-| **[rag-poison-guard](https://github.com/WallisonWS/rag-poison-guard)** | Sanitizador de bases RAG / Vector DB contra caracteres invisíveis Unicode (`U+E0000`), BiDi Trojans e vazamento via imagem Markdown. | [Abrir →](https://wallisonws.github.io/rag-poison-guard/) |
-| **[ai-code-sec-scanner](https://github.com/WallisonWS/ai-code-sec-scanner)** | Scanner SAST multi-arquivo (22 regras CWE) para código gerado por IA (*Vibe-Coding*), com exportação **GitHub PR Markdown & SARIF v2.1.0**. | [Abrir →](https://wallisonws.github.io/ai-code-sec-scanner/) |
-| **[slopsquat-guard](https://github.com/WallisonWS/slopsquat-guard)** | Defesa contra alucinação de pacotes por IA (*Slopsquatting*), typosquatting npm/PyPI e scripts maliciosos de `postinstall`. | [Abrir →](https://wallisonws.github.io/slopsquat-guard/) |
-| **[deepfake-phish-shield](https://github.com/WallisonWS/deepfake-phish-shield)** | Detector de AI Phishing, domínios falsos Homograph/Punycode, typosquatting de marcas (Nubank, GitHub, Google) e SPF/DMARC. | [Abrir →](https://wallisonws.github.io/deepfake-phish-shield/) |
-| **[ai-bot-defense](https://github.com/WallisonWS/ai-bot-defense)** | Defesa contra bots/fuzzers autônomos de IA: *Honeypot Traps*, Rate Limiter e regras prontas para Nginx, Cloudflare WAF, Fail2Ban e FastAPI. | [Abrir →](https://wallisonws.github.io/ai-bot-defense/) |
+* **[headroom-shield](https://github.com/WallisonWS/headroom-shield)** — Compressor de contexto LLM sem dependências (60–95% menos tokens) com escudo Stage-0 contra Prompt Injection (OWASP), cofre reversível LGPD/PII, CCR em SQLite WAL, servidor MCP, Dockerfile endurecido (CIS) e exemplos para Google Gemini e Azure OpenAI. ([abrir studio](https://wallisonws.github.io/headroom-shield/))
+* **[cloud-iam-zero-trust](https://github.com/WallisonWS/cloud-iam-zero-trust)** — Auditor IAM multi-cloud para Google Cloud (GCP), Microsoft Azure (Entra/RBAC) e AWS, com exportação pronta de Microsoft Sentinel KQL, Google SecOps YARA-L 2.0, Azure Bicep e Terraform. ([abrir studio](https://wallisonws.github.io/cloud-iam-zero-trust/))
+* **[aegis-llm-guard](https://github.com/WallisonWS/aegis-llm-guard)** — Firewall OWASP Top 10 para LLMs integrado a um cofre reversível local para mascaramento de PII/LGPD em Python e JavaScript. ([abrir playground](https://wallisonws.github.io/aegis-llm-guard/))
+* **[sre-osv-sentinel](https://github.com/WallisonWS/sre-osv-sentinel)** — Gerador de alertas SLO multi-burn-rate padrão Google SRE (`PromQL`) e scanner em tempo real na API oficial `api.osv.dev`. ([abrir console](https://wallisonws.github.io/sre-osv-sentinel/))
 
-### ☁️ Multi-Cloud IAM (GCP / Azure / AWS), Google SRE & Infraestrutura Zero-Trust
-| Projeto | O Que Entrega | App / Repo |
-| :--- | :--- | :--- |
-| **[cloud-iam-zero-trust](https://github.com/WallisonWS/cloud-iam-zero-trust)** | **Auditor IAM Multi-Cloud** (**Google Cloud GCP**, **Microsoft Azure Entra/RBAC** & **AWS**) com geração instantânea de **Microsoft Sentinel KQL**, **Google SecOps YARA-L 2.0**, **Azure Bicep** e **Terraform**. | [Abrir →](https://wallisonws.github.io/cloud-iam-zero-trust/) |
-| **[sre-osv-sentinel](https://github.com/WallisonWS/sre-osv-sentinel)** | Motor **Google SRE Burn-Rate SLO** (`PromQL`) + scanner em tempo real na API oficial do Google **`api.osv.dev`**. | [Abrir →](https://wallisonws.github.io/sre-osv-sentinel/) |
-| **[devsecops-toolkit](https://github.com/WallisonWS/devsecops-toolkit)** | **Suíte 18-em-1 Trilíngue (PT/EN/ES):** Firewall (FortiGate/MikroTik/pfSense/AWS), CIDR, SOC, CVSS 3.1, **Assinador JWT HS256**, **File SHA-256/Hex**, Custo IA, Git & **Kit Brasil (CPF/CNPJ/PIX EMV)**. | [Abrir →](https://wallisonws.github.io/devsecops-toolkit/) |
-| **[passvault-audit](https://github.com/WallisonWS/passvault-audit)** | **Debugger 2FA TOTP Real (RFC 6238 ao vivo)**, Estimador de Tempo de Quebra em GPU H100 e Gerador Criptográfico Diceware. | [Abrir →](https://wallisonws.github.io/passvault-audit/) |
-| **[k8s-zero-trust-lab](https://github.com/WallisonWS/k8s-zero-trust-lab)** | Gerador visual de **Kubernetes `NetworkPolicy`** + Auditor **CIS Pod Security** para GKE, AKS e EKS. | [Abrir →](https://wallisonws.github.io/k8s-zero-trust-lab/) |
-| **[netguard-audit](https://github.com/WallisonWS/netguard-audit)** | Auditor TLS & HTTP Security Headers (Nota `A+` a `F`), scanner de segredos Git e relatório HTML executivo. | [Abrir →](https://wallisonws.github.io/netguard-audit/) |
-| **[zero-leak-env](https://github.com/WallisonWS/zero-leak-env)** | Auditor de entropia `.env` + conversor para `.env.example`, Kubernetes `Secret` YAML (Base64) e `gh secret set`. | [Abrir →](https://wallisonws.github.io/zero-leak-env/) |
-| **[awesome-secure-infrastructure](https://github.com/WallisonWS/awesome-secure-infrastructure)** | Arquitetura Zero Trust, Cheat Sheets CLI (FortiGate, Aruba, pfSense, AD) e Threat Intelligence Feed diário. | [Ver Repo →](https://github.com/WallisonWS/awesome-secure-infrastructure) |
-| **[tactical-rmm-enhanced](https://github.com/WallisonWS/tactical-rmm-enhanced)** | Monorepo RMM Full-Stack (`Django` + `Vue 3` + `Go`) com telemetria em tempo real, EDR e diagnóstico com IA. | [Ver Repo →](https://github.com/WallisonWS/tactical-rmm-enhanced) |
+<details>
+<summary>Todas as 22 ferramentas web &amp; CLIs (PT-BR / EN / ES)</summary>
 
-### 🌍 Ferramentas para Devs, Designers, Analistas de Dados, Freelancers & Negócios
-| Projeto | Público & Recursos | App Online |
+<br />
+
+**Segurança de IA & Defesa LLM**
+
+| Repositório | Resumo | App |
 | :--- | :--- | :--- |
-| **[sql-sandbox-studio](https://github.com/WallisonWS/sql-sandbox-studio)** | **Motor SQL Real no Navegador:** Arraste qualquer CSV/JSON e rode queries `SELECT / WHERE / GROUP BY / SUM / AVG / ORDER BY` localmente em milissegundos. | [Abrir →](https://wallisonws.github.io/sql-sandbox-studio/) |
-| **[git-ops-commander](https://github.com/WallisonWS/git-ops-commander)** | Assistente de emergências Git (`reflog`, limpar `.env` vazado, detached HEAD), `.gitignore` multi-stack e Conventional Commits. | [Abrir →](https://wallisonws.github.io/git-ops-commander/) |
-| **[quickbox-tools](https://github.com/WallisonWS/quickbox-tools)** | **QR Code PIX Estático Oficial (Banco Central CRC16)**, Wi-Fi/WhatsApp QR, **Orçamento PDF**, **Simulador Dev na Gringa (USD/EUR → BRL PJ)**, Juros Compostos & Pomodoro. | [Abrir →](https://wallisonws.github.io/quickbox-tools/) |
-| **[api-blueprint-studio](https://github.com/WallisonWS/api-blueprint-studio)** | JSON → **OpenAPI 3.1 YAML**, TypeScript **Zod**, Python **Pydantic v2**, Go Structs e assinatura **HMAC-SHA256** de Webhooks. | [Abrir →](https://wallisonws.github.io/api-blueprint-studio/) |
-| **[pixelcraft-studio](https://github.com/WallisonWS/pixelcraft-studio)** | **Screenshots HD de Código** (estilo Ray.so), compressor WebP/PNG 100% local, CSS Glassmorphism e contraste WCAG. | [Abrir →](https://wallisonws.github.io/pixelcraft-studio/) |
-| **[datasense-bi](https://github.com/WallisonWS/datasense-bi)** | **BI instantâneo no navegador** sem enviar planilhas: arraste CSV/JSON e ganhe KPIs, Tabela Dinâmica (Pivot) e gráficos. | [Abrir →](https://wallisonws.github.io/datasense-bi/) |
-| **[markflow-studio](https://github.com/WallisonWS/markflow-studio)** | Editor Markdown split com templates prontos (**Currículo Tech ATS**, README, RFC) e exportação para **PDF limpo**. | [Abrir →](https://wallisonws.github.io/markflow-studio/) |
+| [headroom-shield](https://github.com/WallisonWS/headroom-shield) | Compressor de contexto LLM sem dependências (60–95% menos tokens) + escudo OWASP/PII, SQLite WAL & MCP | [abrir](https://wallisonws.github.io/headroom-shield/) |
+| [aegis-llm-guard](https://github.com/WallisonWS/aegis-llm-guard) | Firewall OWASP LLM Top 10 & cofre reversível LGPD/PII para Gemini, Vertex AI e MCP | [abrir](https://wallisonws.github.io/aegis-llm-guard/) |
+| [mcp-sentinel-firewall](https://github.com/WallisonWS/mcp-sentinel-firewall) | Auditor Zero-Trust para servidores MCP: tool-poisoning, rug-pull SHA-256 e SSRF | [abrir](https://wallisonws.github.io/mcp-sentinel-firewall/) |
+| [rag-poison-guard](https://github.com/WallisonWS/rag-poison-guard) | Sanitizador RAG / Vector DB contra tags invisíveis Unicode (`U+E0000`), BiDi Trojans e exfiltração | [abrir](https://wallisonws.github.io/rag-poison-guard/) |
+| [ai-code-sec-scanner](https://github.com/WallisonWS/ai-code-sec-scanner) | Scanner SAST multi-arquivo (22 regras CWE) com exportação PR Markdown e SARIF v2.1.0 | [abrir](https://wallisonws.github.io/ai-code-sec-scanner/) |
+| [slopsquat-guard](https://github.com/WallisonWS/slopsquat-guard) | Defesa contra alucinação de pacotes por IA (*Slopsquatting*), typosquatting e scripts `postinstall` | [abrir](https://wallisonws.github.io/slopsquat-guard/) |
+| [deepfake-phish-shield](https://github.com/WallisonWS/deepfake-phish-shield) | Detector de homograph/Punycode, typosquatting de marcas e auditor SPF/DKIM/DMARC | [abrir](https://wallisonws.github.io/deepfake-phish-shield/) |
+| [ai-bot-defense](https://github.com/WallisonWS/ai-bot-defense) | Honeypots, rate limiters e regras WAF/Nginx/Fail2Ban/FastAPI contra bots autônomos de IA | [abrir](https://wallisonws.github.io/ai-bot-defense/) |
+
+**Cloud, SRE & Infraestrutura Zero-Trust**
+
+| Repositório | Resumo | App / Repo |
+| :--- | :--- | :--- |
+| [cloud-iam-zero-trust](https://github.com/WallisonWS/cloud-iam-zero-trust) | Auditor IAM multi-cloud (GCP, Azure e AWS) com exportação Sentinel KQL, YARA-L 2.0, Bicep e Terraform | [abrir](https://wallisonws.github.io/cloud-iam-zero-trust/) |
+| [sre-osv-sentinel](https://github.com/WallisonWS/sre-osv-sentinel) | Gerador SLO multi-burn-rate Google SRE (`PromQL`) + scanner ao vivo na API `api.osv.dev` | [abrir](https://wallisonws.github.io/sre-osv-sentinel/) |
+| [k8s-zero-trust-lab](https://github.com/WallisonWS/k8s-zero-trust-lab) | Gerador visual de Kubernetes `NetworkPolicy` e auditor CIS Pod Security YAML | [abrir](https://wallisonws.github.io/k8s-zero-trust-lab/) |
+| [devsecops-toolkit](https://github.com/WallisonWS/devsecops-toolkit) | Suíte 18-em-1: Firewall Transpiler, CIDR, CVSS 3.1, JWT HS256, File SHA-256 e Kit Brasil PIX | [abrir](https://wallisonws.github.io/devsecops-toolkit/) |
+| [passvault-audit](https://github.com/WallisonWS/passvault-audit) | Laboratório offline de auth: Debugger 2FA TOTP (RFC 6238), estimador GPU e gerador Diceware | [abrir](https://wallisonws.github.io/passvault-audit/) |
+| [netguard-audit](https://github.com/WallisonWS/netguard-audit) | Auditor TLS & HTTP Security Headers (`A+` a `F`), scanner de segredos Git e relatórios HTML | [abrir](https://wallisonws.github.io/netguard-audit/) |
+| [zero-leak-env](https://github.com/WallisonWS/zero-leak-env) | Auditor de entropia `.env` + conversor para `.env.example`, Kubernetes Secret YAML e `gh secret` | [abrir](https://wallisonws.github.io/zero-leak-env/) |
+| [awesome-secure-infrastructure](https://github.com/WallisonWS/awesome-secure-infrastructure) | Arquitetura Zero Trust, cheat sheets CLI e blocklists diárias de Threat Intelligence | [repo](https://github.com/WallisonWS/awesome-secure-infrastructure) |
+| [tactical-rmm-enhanced](https://github.com/WallisonWS/tactical-rmm-enhanced) | Monorepo RMM Full-Stack (`Django` + `Vue 3` + `Go`) com telemetria e diagnóstico | [repo](https://github.com/WallisonWS/tactical-rmm-enhanced) |
+
+**Dados, Sistemas & Utilitários Dev**
+
+| Repositório | Resumo | App |
+| :--- | :--- | :--- |
+| [sql-sandbox-studio](https://github.com/WallisonWS/sql-sandbox-studio) | Motor SQL real no navegador: arraste CSV/JSON e rode `SELECT / WHERE / GROUP BY / SUM / AVG` | [abrir](https://wallisonws.github.io/sql-sandbox-studio/) |
+| [datasense-bi](https://github.com/WallisonWS/datasense-bi) | BI local no navegador (sem upload): KPIs, Tabela Dinâmica (Pivot) e gráficos | [abrir](https://wallisonws.github.io/datasense-bi/) |
+| [api-blueprint-studio](https://github.com/WallisonWS/api-blueprint-studio) | JSON para OpenAPI 3.1 YAML, TypeScript Zod, Python Pydantic v2, Go Structs e webhooks HMAC | [abrir](https://wallisonws.github.io/api-blueprint-studio/) |
+| [git-ops-commander](https://github.com/WallisonWS/git-ops-commander) | Assistente de emergências Git (`reflog`, limpar segredo, detached HEAD) e `.gitignore` | [abrir](https://wallisonws.github.io/git-ops-commander/) |
+| [pixelcraft-studio](https://github.com/WallisonWS/pixelcraft-studio) | Screenshots HD de código, compressor WebP/PNG local, glassmorphism e contraste WCAG | [abrir](https://wallisonws.github.io/pixelcraft-studio/) |
+| [markflow-studio](https://github.com/WallisonWS/markflow-studio) | Editor Markdown split com templates de Currículo Tech ATS, README e RFC + exportação PDF | [abrir](https://wallisonws.github.io/markflow-studio/) |
+| [quickbox-tools](https://github.com/WallisonWS/quickbox-tools) | QR Code PIX oficial (Banco Central CRC16), orçamento PDF, simulador USD-BRL PJ & Pomodoro | [abrir](https://wallisonws.github.io/quickbox-tools/) |
+
+</details>
 
 ---
 
-## 📊 Atividade no GitHub
+### Stack
+
+`Python` · `TypeScript` · `Go` · `SQL` · `PowerShell` · `Three.js` · `Linux` · `FreeBSD` · `Docker` · `Kubernetes` · `Terraform` · `GCP` · `Azure` · `FortiGate / pfSense`
+
+---
+
+### Atividade
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/WallisonWS/WallisonWS/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/WallisonWS/WallisonWS/output/github-contribution-grid-snake.svg">
-    <img alt="GitHub contribution grid snake animation" src="https://raw.githubusercontent.com/WallisonWS/WallisonWS/output/github-contribution-grid-snake.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/WallisonWS/WallisonWS/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/WallisonWS/WallisonWS/output/github-contribution-grid-snake.svg" />
+    <img alt="GitHub contribution grid snake animation" src="https://raw.githubusercontent.com/WallisonWS/WallisonWS/output/github-contribution-grid-snake.svg" width="100%" />
   </picture>
 </div>
 
 ---
 
-## ❤️ Apoie & Patrocine o Ecossistema Open-Source
-
-Todas as **22+ ferramentas** são gratuitas, sem anúncios e 100% locais. Se algum projeto economiza tempo seu ou do seu time, considere apoiar — empresas e equipes também podem divulgar sua marca nos repositórios principais e priorizar novas regras de Cloud/IA:
-
-* 💖 **[Apoiar via GitHub Sponsors](https://github.com/sponsors/WallisonWS)** • 📄 **[Ver Planos para Empresas e Apoiadores](https://github.com/WallisonWS/.github/blob/main/SPONSORS.md)**
-
----
-
-<div align="center">
-  <sub>Aberto a oportunidades de alto impacto em <b>Análise de Sistemas, Segurança de IA, Cloud Security (GCP/Azure) &amp; SRE</b> (Brasil &amp; Remoto Internacional) • <a href="https://wallison-dev.vercel.app/">Portfólio</a> • <a href="https://www.linkedin.com/in/osintpaw/">LinkedIn</a> • <a href="mailto:wallisonoficial85@gmail.com">wallisonoficial85@gmail.com</a></sub>
-</div>
+<sub>Brasil · Aberto a colaborações em Análise de Sistemas, Segurança Cloud/IA &amp; Open Source · <a href="mailto:wallisonoficial85@gmail.com">wallisonoficial85@gmail.com</a> · <a href="https://wallison-dev.vercel.app/">Portfólio</a> · <a href="https://www.linkedin.com/in/osintpaw/">LinkedIn</a> · <a href="https://github.com/sponsors/WallisonWS">Apoiar</a></sub>
