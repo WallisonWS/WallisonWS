@@ -22,7 +22,7 @@ Hi, I'm **Wallison Araujo** (`@WallisonWS`), a Systems Analyst working in the he
 
 Before moving into systems analysis, I spent my day-to-day on the front line of IT infrastructure—administering FortiGate and pfSense firewalls, Aruba switches, VLAN segmentation, Active Directory, UniFi wireless, and virtualized servers. Having started from the network and help desk side shapes how I build software today: practical, reliable, and mindful of privacy (LGPD).
 
-Outside work, I turn repetitive engineering, data, and security problems into free, local-first, zero-telemetry open-source tools. You can also explore my projects interactively in the **[Three.js 3D Hub](https://wallisonws.github.io/WallisonWS/)**.
+Outside work, I turn repetitive engineering, data, and security problems into free, local-first, zero-telemetry open-source tools. You can browse everything on my **[Portfolio (Three.js + Gemini)](https://wallison-dev.vercel.app/)** or explore interactively in the **[Three.js 3D Hub](https://wallisonws.github.io/WallisonWS/)**.
 
 ---
 

@@ -22,7 +22,7 @@ Oi! Eu sou o **Wallison Araujo** (`@WallisonWS`). Hoje atuo como Analista de Sis
 
 Antes de migrar para análise de sistemas, passei o dia a dia na linha de frente da infraestrutura de TI administrando firewalls FortiGate e pfSense, switches Aruba, VLANs, Active Directory, redes UniFi e servidores virtualizados. Ter começado pela rede e pelo suporte prático moldou a forma como desenvolvo sistemas hoje: código simples, confiável e com cuidado real com segurança e privacidade (LGPD).
 
-No tempo livre transformo problemas reais de sistemas, dados e segurança em ferramentas open-source gratuitas e sem coleta de dados. Você também pode navegar pelos projetos direto no meu **[Hub 3D em Three.js](https://wallisonws.github.io/WallisonWS/?lang=pt)**.
+No tempo livre transformo problemas reais de sistemas, dados e segurança em ferramentas open-source gratuitas e sem coleta de dados. Você pode ver tudo no meu **[Portfólio (Three.js + IA Gemini)](https://wallison-dev.vercel.app/)** ou navegar direto pelos projetos no **[Hub 3D em Three.js](https://wallisonws.github.io/WallisonWS/?lang=pt)**.
 
 ---
 
