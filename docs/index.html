@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wallison Araujo (@WallisonWS) — Interactive 3D Engineering Hub</title>
-  <meta name="description" content="Systems Analyst and open-source builder. Mouse-reactive Three.js 3D hub showcasing 24+ local-first tools for AI security, multi-cloud IAM, SRE, Zero-Trust infra, and data." />
+  <meta name="description" content="Systems Analyst and Zero-Trust infrastructure engineer. Mouse-reactive Three.js 3D hub showcasing local-first tools for AI security, multi-cloud IAM, SRE, and data." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -495,8 +495,8 @@
       transition: all 0.16s ease;
     }
     .drawer-filters button.active, .drawer-filters button:hover {
-      background: rgba(56, 189, 248, 0.15);
-      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(239, 190, 116, 0.15);
+      border-color: rgba(239, 190, 116, 0.45);
       color: var(--ink);
     }
 
@@ -525,7 +525,7 @@
       margin-bottom: 8px;
       transition: border-color 0.16s ease, background 0.16s ease;
     }
-    .tool-row:hover { border-color: rgba(56, 189, 248, 0.35); background: rgba(255, 255, 255, 0.045); }
+    .tool-row:hover { border-color: rgba(239, 190, 116, 0.42); background: rgba(255, 255, 255, 0.045); }
     .tool-name {
       font-size: 13.5px;
       font-weight: 500;
@@ -692,21 +692,21 @@
     <button data-node="sreosv" type="button">SRE OSV</button>
     <button data-node="tactical" type="button">Tactical RMM</button>
     <button data-node="sqlbi" type="button">SQL &amp; BI</button>
-    <button class="catalog-trigger" id="openCatalogBtn" type="button">All 24 Projects ↗</button>
+    <button class="catalog-trigger" id="openCatalogBtn" type="button">Catalog ↗</button>
   </div>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <section class="drawer" id="drawer" aria-label="All 24 open-source projects">
+  <section class="drawer" id="drawer" aria-label="Technical projects catalog">
     <div class="drawer-head">
-      <h2 id="drawerHeading">24 Open-Source Projects &amp; Live Studios (EN / PT-BR / ES)</h2>
+      <h2 id="drawerHeading">Technical Catalog &amp; Live Studios (EN / PT-BR / ES)</h2>
       <button class="drawer-close" id="closeDrawerBtn" type="button" aria-label="Close">×</button>
     </div>
     <input class="drawer-search" id="drawerSearch" type="search" placeholder="Filter by keyword, e.g. SQL, GCP, OWASP, FortiGate, PIX..." />
     <div class="drawer-filters" id="drawerFilters">
-      <button type="button" class="active" data-filter="all">All (24)</button>
-      <button type="button" data-filter="ai">AI Security (8)</button>
-      <button type="button" data-filter="cloud">Cloud &amp; Infra (9)</button>
-      <button type="button" data-filter="data">Data &amp; Dev (7)</button>
+      <button type="button" class="active" data-filter="all">All</button>
+      <button type="button" data-filter="ai">AI Security</button>
+      <button type="button" data-filter="cloud">Cloud &amp; Infra</button>
+      <button type="button" data-filter="data">Data &amp; Dev</button>
     </div>
     <div class="drawer-list" id="drawerList"></div>
   </section>
@@ -714,11 +714,11 @@
   <!-- Minimal Hero Capture Mode (?hero=1) -->
   <section class="hero-overlay" aria-hidden="true">
     <div class="hero-eyebrow" id="heroEyebrow">WALLISON ARAUJO  /  @WALLISONWS</div>
-    <h1 class="hero-title" id="heroTitle">Systems Analyst, AI Security &amp; Zero-Trust Builder</h1>
-    <p class="hero-sub" id="heroSub">Hands-on infrastructure roots in Brazil. Building local-first, zero-telemetry open-source tools for AI defense, multi-cloud IAM, SRE, and browser data analytics.</p>
+    <h1 class="hero-title" id="heroTitle">Systems Analyst, AI Security &amp; Zero-Trust Engineering</h1>
+    <p class="hero-sub" id="heroSub">Hands-on infrastructure roots and mission-critical systems experience in Brazil. Building local-first, auditable tools for AI defense, multi-cloud IAM, SRE, and data.</p>
     <div class="hero-pills">
       <span class="hero-pill accent" id="heroPillPrimary">Interactive Three.js 3D Hub ↗</span>
-      <span class="hero-pill" id="heroPillCount">24+ Open-Source Projects</span>
+      <span class="hero-pill" id="heroPillCount">Zero-Trust · Cloud IAM · AI Sec</span>
       <span class="hero-pill">Python · TypeScript · Go · SQL</span>
     </div>
   </section>
@@ -735,21 +735,21 @@
       overview: {
         backdrop: 'images/hero-cinema-backdrop.jpg',
         en: {
-          eyebrow: 'SYSTEMS ANALYST · @WALLISONWS',
-          title: 'Local-first tools for AI security, cloud IAM, and data.',
-          desc: 'Systems Analyst working in healthcare and diagnostic medicine in Brazil (ADS graduate, Software Engineering postgrad student), with hands-on roots in FortiGate, Aruba, pfSense, and Linux. Outside work, I maintain 24+ free open-source tools and 22 browser apps with zero telemetry.',
-          tags: ['Python · TypeScript · Go', 'GCP & Microsoft Azure', 'Zero Telemetry · LGPD', '24+ Projects'],
-          primaryLabel: 'Explore All 24 Projects',
+          eyebrow: 'SYSTEMS ANALYST · ZERO-TRUST & AI SECURITY',
+          title: 'End-to-end engineering across infrastructure, security, and software.',
+          desc: 'Systems Analyst operating mission-critical diagnostic healthcare environments in Brazil (ADS graduate, Software Engineering postgrad), backed by hands-on experience in FortiGate, Aruba, pfSense, Active Directory, and Linux. Designing auditable, LGPD-ready tools for AI security, multi-cloud IAM, SRE, and data.',
+          tags: ['Infra → Software', 'Python · TypeScript · Go', 'GCP & Microsoft Azure', 'LGPD · Security by Design'],
+          primaryLabel: 'Browse Technical Catalog',
           primaryAction: 'catalog',
           secondaryLabel: 'Full Portfolio + Gemini AI ↗',
           secondaryUrl: 'https://wallison-dev.vercel.app/'
         },
         pt: {
-          eyebrow: 'ANALISTA DE SISTEMAS · @WALLISONWS',
-          title: 'Ferramentas locais para segurança de IA, cloud e dados.',
-          desc: 'Analista de Sistemas na área de medicina diagnóstica no Brasil, formado em ADS e cursando pós em Engenharia de Software, com base prática em FortiGate, Aruba, pfSense e Linux. No tempo livre mantenho 24+ projetos open-source e 22 apps gratuitos no navegador, sem rastreamento.',
-          tags: ['Python · TypeScript · Go', 'GCP & Microsoft Azure', 'Zero Telemetria · LGPD', '24+ Projetos'],
-          primaryLabel: 'Explorar 24 Projetos',
+          eyebrow: 'ANALISTA DE SISTEMAS · ZERO-TRUST & SEGURANÇA DE IA',
+          title: 'Engenharia ponta a ponta em infraestrutura, segurança e software.',
+          desc: 'Analista de Sistemas em ambientes críticos de medicina diagnóstica no Brasil (graduado em ADS e pós-graduando em Engenharia de Software), com base prática em FortiGate, Aruba, pfSense, Active Directory e Linux. Desenvolvimento de ferramentas auditáveis para segurança de IA, IAM multi-cloud, SRE e dados.',
+          tags: ['Infra → Software', 'Python · TypeScript · Go', 'GCP & Microsoft Azure', 'LGPD · Security by Design'],
+          primaryLabel: 'Explorar Catálogo Técnico',
           primaryAction: 'catalog',
           secondaryLabel: 'Portfólio Completo + IA Gemini ↗',
           secondaryUrl: 'https://wallison-dev.vercel.app/'
@@ -910,8 +910,8 @@
     const CATALOG = [
       {
         catKey: 'ai',
-        groupEn: 'AI Security & LLM Defense (8)',
-        groupPt: 'Segurança de IA & Defesa LLM (8)',
+        groupEn: 'AI Security & LLM Defense',
+        groupPt: 'Segurança de IA & Defesa LLM',
         items: [
           { name: 'headroom-shield', descEn: 'LLM context compressor (60-95%) + OWASP/PII shield, SQLite CCR & MCP server.', descPt: 'Compressor de contexto LLM (60-95%) + escudo OWASP/PII, CCR SQLite & MCP.', demo: 'https://wallisonws.github.io/headroom-shield/', repo: 'https://github.com/WallisonWS/headroom-shield' },
           { name: 'aegis-llm-guard', descEn: 'OWASP LLM Top 10 prompt-injection firewall & reversible PII vault.', descPt: 'Firewall OWASP LLM Top 10 & cofre reversível LGPD/PII.', demo: 'https://wallisonws.github.io/aegis-llm-guard/', repo: 'https://github.com/WallisonWS/aegis-llm-guard' },
@@ -925,8 +925,8 @@
       },
       {
         catKey: 'cloud',
-        groupEn: 'Cloud, SRE & Zero-Trust Infrastructure (9)',
-        groupPt: 'Cloud, SRE & Infraestrutura Zero-Trust (9)',
+        groupEn: 'Cloud, SRE & Zero-Trust Infrastructure',
+        groupPt: 'Cloud, SRE & Infraestrutura Zero-Trust',
         items: [
           { name: 'cloud-iam-zero-trust', descEn: 'GCP, Azure Entra/RBAC & AWS IAM auditor + Sentinel KQL & YARA-L export.', descPt: 'Auditor IAM GCP, Azure & AWS + exportação Sentinel KQL & Chronicle YARA-L.', demo: 'https://wallisonws.github.io/cloud-iam-zero-trust/', repo: 'https://github.com/WallisonWS/cloud-iam-zero-trust' },
           { name: 'sre-osv-sentinel', descEn: 'Google SRE multi-burn-rate SLO PromQL generator + live api.osv.dev scanner.', descPt: 'Gerador SLO PromQL Google SRE + scanner em tempo real na API api.osv.dev.', demo: 'https://wallisonws.github.io/sre-osv-sentinel/', repo: 'https://github.com/WallisonWS/sre-osv-sentinel' },
@@ -941,8 +941,8 @@
       },
       {
         catKey: 'data',
-        groupEn: 'Data, Systems & Developer Utilities (7)',
-        groupPt: 'Dados, Sistemas & Produtividade Dev (7)',
+        groupEn: 'Data, Systems & Developer Utilities',
+        groupPt: 'Dados, Sistemas & Produtividade Dev',
         items: [
           { name: 'sql-sandbox-studio', descEn: 'Drop CSV/JSON and execute live SQL SELECT / GROUP BY queries locally.', descPt: 'Arraste CSV/JSON e rode queries SQL reais direto no navegador.', demo: 'https://wallisonws.github.io/sql-sandbox-studio/', repo: 'https://github.com/WallisonWS/sql-sandbox-studio' },
           { name: 'datasense-bi', descEn: 'Zero-upload browser BI dashboard with KPIs, Pivot tables & charts.', descPt: 'Dashboard BI local com KPIs, Tabela Dinâmica (Pivot) e gráficos.', demo: 'https://wallisonws.github.io/datasense-bi/', repo: 'https://github.com/WallisonWS/datasense-bi' },
@@ -966,23 +966,23 @@
       if (lang === 'pt') {
         heroEyebrow.textContent = 'WALLISON ARAUJO  /  @WALLISONWS';
         heroTitle.textContent = 'Analista de Sistemas, Segurança de IA & Zero-Trust';
-        heroSub.textContent = 'Base prática em infraestrutura no Brasil. Criando ferramentas open-source locais e gratuitas para defesa de IA, cloud IAM, SRE e dados.';
+        heroSub.textContent = 'Experiência em ambientes críticos de medicina diagnóstica e infraestrutura no Brasil. Engenharia auditável para segurança de IA, cloud IAM, SRE e dados.';
         heroPillPrimary.textContent = 'Abrir Hub 3D em Three.js ↗';
-        heroPillCount.textContent = '24+ Projetos Open Source';
+        heroPillCount.textContent = 'Zero-Trust · Cloud IAM · Seg. de IA';
       } else {
         heroEyebrow.textContent = 'WALLISON ARAUJO  /  @WALLISONWS';
-        heroTitle.textContent = 'Systems Analyst, AI Security & Zero-Trust Builder';
-        heroSub.textContent = 'Hands-on infrastructure roots in Brazil. Building local-first, zero-telemetry open-source tools for AI defense, multi-cloud IAM, SRE, and browser data analytics.';
+        heroTitle.textContent = 'Systems Analyst, AI Security & Zero-Trust Engineering';
+        heroSub.textContent = 'Hands-on infrastructure roots and mission-critical systems experience in Brazil. Building local-first, auditable tools for AI defense, multi-cloud IAM, SRE, and data.';
         heroPillPrimary.textContent = 'Interactive Three.js 3D Hub ↗';
-        heroPillCount.textContent = '24+ Open-Source Projects';
+        heroPillCount.textContent = 'Zero-Trust · Cloud IAM · AI Sec';
       }
 
       document.getElementById('langToggle').textContent = lang === 'en' ? 'PT-BR' : 'EN';
       document.getElementById('portfolioNavLink').textContent = lang === 'en' ? 'Portfolio & AI ↗' : 'Portfólio & IA ↗';
-      document.getElementById('openCatalogBtn').textContent = lang === 'en' ? 'All 24 Projects ↗' : 'Todos os 24 ↗';
+      document.getElementById('openCatalogBtn').textContent = lang === 'en' ? 'Catalog ↗' : 'Catálogo ↗';
       document.getElementById('drawerHeading').textContent = lang === 'en'
-        ? '24 Open-Source Projects & Live Studios (EN / PT-BR / ES)'
-        : '24 Projetos Open Source & Estúdios Ao Vivo (PT-BR / EN / ES)';
+        ? 'Technical Catalog & Live Studios (EN / PT-BR / ES)'
+        : 'Catálogo Técnico & Estúdios Ao Vivo (PT-BR / EN / ES)';
       document.getElementById('drawerSearch').placeholder = lang === 'en'
         ? 'Filter by keyword, e.g. SQL, GCP, OWASP, FortiGate, PIX...'
         : 'Filtrar por palavra-chave, ex.: SQL, GCP, OWASP, FortiGate, PIX...';
@@ -1047,8 +1047,8 @@
       });
 
       const filterLabels = lang === 'en'
-        ? { all: 'All (24)', ai: 'AI Security (8)', cloud: 'Cloud & Infra (9)', data: 'Data & Dev (7)' }
-        : { all: 'Todos (24)', ai: 'Segurança IA (8)', cloud: 'Cloud & Infra (9)', data: 'Dados & Dev (7)' };
+        ? { all: 'All', ai: 'AI Security', cloud: 'Cloud & Infra', data: 'Data & Dev' }
+        : { all: 'Todos', ai: 'Segurança de IA', cloud: 'Cloud & Infra', data: 'Dados & Dev' };
       document.querySelectorAll('#drawerFilters button').forEach(btn => {
         btn.textContent = filterLabels[btn.dataset.filter];
         btn.classList.toggle('active', btn.dataset.filter === drawerCategory);
