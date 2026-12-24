@@ -11,7 +11,8 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
       }
     }
   </script>
@@ -49,10 +50,31 @@
       inset: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at var(--mx) var(--my), rgba(56, 189, 248, 0.13) 0%, transparent 46%),
-        radial-gradient(circle at 18% 82%, rgba(129, 140, 248, 0.08) 0%, transparent 44%);
+        radial-gradient(circle at var(--mx) var(--my), rgba(255, 240, 220, 0.08) 0%, transparent 44%),
+        radial-gradient(circle at 20% 80%, rgba(148, 163, 184, 0.06) 0%, transparent 46%);
       z-index: 0;
       transition: background 0.15s linear;
+    }
+
+    .cinema-backdrop {
+      position: fixed;
+      inset: -28px;
+      z-index: 0;
+      pointer-events: none;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.34;
+      filter: brightness(0.75) contrast(1.06);
+      transition: background-image 0.55s ease, transform 0.25s ease-out;
+    }
+    .cinema-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(105deg, rgba(6, 7, 11, 0.9) 0%, rgba(6, 7, 11, 0.56) 52%, rgba(6, 7, 11, 0.72) 100%),
+        linear-gradient(to top, rgba(6, 7, 11, 0.88) 0%, transparent 32%);
     }
 
     body::after {
@@ -614,6 +636,8 @@
   </style>
 </head>
 <body>
+  <div class="cinema-backdrop" id="cinemaBackdrop" style="background-image: url('images/hero-cinema-backdrop.jpg');"></div>
+  <div class="cinema-scrim" aria-hidden="true"></div>
   <canvas id="stage" aria-label="Interactive mouse-reactive Three.js 3D scene"></canvas>
 
   <div class="node-tooltip" id="nodeTooltip" aria-hidden="true">
@@ -700,6 +724,7 @@
 
     const NODES = {
       overview: {
+        backdrop: 'images/hero-cinema-backdrop.jpg',
         en: {
           eyebrow: 'SYSTEMS ANALYST · @WALLISONWS',
           title: 'Local-first tools for AI security, cloud IAM, and data.',
@@ -799,7 +824,7 @@
       sreosv: {
         orbitIndex: 3,
         color: '#34d399',
-        image: 'images/sre-osv-sentinel.svg',
+        image: 'images/sre-osv-sentinel.jpg',
         en: {
           eyebrow: 'GOOGLE SRE & SUPPLY CHAIN · v1.0.0',
           title: 'SRE OSV Sentinel',
@@ -823,7 +848,8 @@
       },
       tactical: {
         orbitIndex: 4,
-        color: '#f472b6',
+        color: '#e4e4e7',
+        image: 'images/architecture-banner.jpg',
         en: {
           eyebrow: 'FULL-STACK INFRASTRUCTURE · MONOREPO',
           title: 'Tactical RMM Enhanced',
@@ -847,7 +873,8 @@
       },
       sqlbi: {
         orbitIndex: 5,
-        color: '#fbbf24',
+        color: '#d6d3d1',
+        image: 'images/workspace-editorial.jpg',
         en: {
           eyebrow: 'DATA & ANALYTICS · LOCAL BROWSER ENGINE',
           title: 'SQL Sandbox & DataSense BI',
@@ -959,6 +986,11 @@
 
       const visualWrap = document.getElementById('cardVisualWrap');
       const visualImg = document.getElementById('cardVisualImg');
+      const backdropEl = document.getElementById('cinemaBackdrop');
+      if (backdropEl) {
+        const bgUrl = nodeCfg.image || nodeCfg.backdrop || 'images/hero-cinema-backdrop.jpg';
+        backdropEl.style.backgroundImage = `url('${bgUrl}')`;
+      }
       if (nodeCfg.image) {
         visualImg.src = nodeCfg.image;
         visualImg.alt = nodeData.title;
@@ -1172,6 +1204,7 @@
 
     try {
       const THREE = await import('three');
+      const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
       const renderer = new THREE.WebGLRenderer({
         canvas,
         antialias: true,
@@ -1181,23 +1214,28 @@
       });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
 
       const scene = new THREE.Scene();
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
       const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
       let targetZoom = isHero ? 6.6 : 7.8;
       camera.position.set(0, 0.15, targetZoom);
 
-      // Studio three-point + dynamic mouse-reactive point light
-      scene.add(new THREE.AmbientLight(0xd4d4d8, 0.62));
-      const keyLight = new THREE.DirectionalLight(0x7dd3fc, 2.1);
-      keyLight.position.set(4.5, 5.0, 5.5);
+      // Cinema chiaroscuro + dynamic mouse-reactive point light
+      scene.add(new THREE.AmbientLight(0xd4d4d8, 0.45));
+      const keyLight = new THREE.DirectionalLight(0xffedd5, 2.3);
+      keyLight.position.set(4.8, 5.2, 5.5);
       scene.add(keyLight);
 
-      const rimLight = new THREE.DirectionalLight(0xc084fc, 1.45);
-      rimLight.position.set(-5.0, -3.0, 3.0);
+      const rimLight = new THREE.DirectionalLight(0xbae6fd, 1.7);
+      rimLight.position.set(-5.2, -3.0, 3.0);
       scene.add(rimLight);
 
-      const cursorLight = new THREE.PointLight(0x38bdf8, 4.8, 18, 1.5);
+      const cursorLight = new THREE.PointLight(0xfef3c7, 5.6, 18, 1.5);
       cursorLight.position.set(2.0, 1.2, 3.6);
       scene.add(cursorLight);
 
@@ -1219,55 +1257,62 @@
       };
       positionRoot();
 
-      // Inner faceted obsidian core
+      // Inner machined dark titanium core
       const coreMesh = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(1.16, 1),
-        new THREE.MeshStandardMaterial({
-          color: 0x141620,
-          metalness: 0.85,
-          roughness: 0.2,
+        new THREE.IcosahedronGeometry(1.08, 1),
+        new THREE.MeshPhysicalMaterial({
+          color: 0x16171d,
+          metalness: 0.94,
+          roughness: 0.18,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.12,
           flatShading: true
         })
       );
       root.add(coreMesh);
 
-      // Precision wireframe shell
+      // Optical smoked-glass refractive shell
       const wireMesh = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(1.44, 1),
-        new THREE.MeshBasicMaterial({
-          color: 0x94a3b8,
-          wireframe: true,
+        new THREE.OctahedronGeometry(1.52, 1),
+        new THREE.MeshPhysicalMaterial({
+          color: 0xd4d4d8,
+          metalness: 0.08,
+          roughness: 0.07,
+          transmission: 0.72,
+          thickness: 1.4,
+          ior: 1.5,
           transparent: true,
-          opacity: 0.34
+          opacity: 0.84,
+          flatShading: true
         })
       );
       root.add(wireMesh);
 
-      // Crisp architectural cyan geodesic outer cage
+      // Crisp architectural silver geodesic outer cage
       const cageLines = new THREE.LineSegments(
-        new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.74, 0)),
-        new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.46 })
+        new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.78, 0)),
+        new THREE.LineBasicMaterial({ color: 0xe4e4e7, transparent: true, opacity: 0.25 })
       );
       root.add(cageLines);
 
-      // Dual architectural orbital rings + third fine meridian
+      // Machined metallic orbital rings
       const ring1 = new THREE.Mesh(
-        new THREE.TorusGeometry(2.26, 0.011, 14, 128),
-        new THREE.MeshBasicMaterial({ color: 0xe4e4e7, transparent: true, opacity: 0.25 })
+        new THREE.TorusGeometry(2.26, 0.019, 16, 128),
+        new THREE.MeshStandardMaterial({ color: 0xa1a1aa, metalness: 0.92, roughness: 0.22 })
       );
       ring1.rotation.set(1.12, 0.38, 0);
       root.add(ring1);
 
       const ring2 = new THREE.Mesh(
-        new THREE.TorusGeometry(2.74, 0.009, 12, 128),
-        new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.26 })
+        new THREE.TorusGeometry(2.74, 0.013, 14, 128),
+        new THREE.MeshStandardMaterial({ color: 0x52525b, metalness: 0.88, roughness: 0.25 })
       );
       ring2.rotation.set(-0.68, 0.85, 0.25);
       root.add(ring2);
 
       const ring3 = new THREE.Mesh(
-        new THREE.TorusGeometry(3.12, 0.006, 10, 128),
-        new THREE.MeshBasicMaterial({ color: 0xa78bfa, transparent: true, opacity: 0.16 })
+        new THREE.TorusGeometry(3.12, 0.008, 12, 128),
+        new THREE.MeshBasicMaterial({ color: 0xe4e4e7, transparent: true, opacity: 0.14 })
       );
       ring3.rotation.set(0.52, -0.74, 0.4);
       root.add(ring3);
@@ -1398,6 +1443,10 @@
 
           mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
           mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+          const bgEl = document.getElementById('cinemaBackdrop');
+          if (bgEl) {
+            bgEl.style.transform = `translate3d(${(-mouseX * 14).toFixed(1)}px, ${(-mouseY * 10).toFixed(1)}px, 0) scale(1.03)`;
+          }
           pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
           pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
 
