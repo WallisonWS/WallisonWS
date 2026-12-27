@@ -5,6 +5,8 @@
   <br /><br />
   <a href="https://wallisonws.github.io/WallisonWS/"><b>Interactive 3D Hub (Three.js)</b></a>
   &nbsp;·&nbsp;
+  <a href="https://www.4devtools.com.br/"><b>4DevTools (180+ Free Tools)</b></a>
+  &nbsp;·&nbsp;
   <a href="https://wallison-dev.vercel.app/">Portfolio</a>
   &nbsp;·&nbsp;
   <a href="https://www.linkedin.com/in/osintpaw/">LinkedIn</a>
@@ -28,6 +30,7 @@ Outside work, I turn repetitive engineering, data, and security problems into fr
 
 ### Selected Work
 
+* **[4DevTools](https://www.4devtools.com.br/)** — Free, zero-signup portal with **180+ browser-first utilities** running on Cloudflare Workers (Next.js + `vinext`, Workers AI & KV): [Developer, AI & Cyber Hub](https://www.4devtools.com.br/ferramentas/dev-ia), [Local-First PDF & Image Suite](https://www.4devtools.com.br/ferramentas/pdf), and [Brazil 2027 Labor & Finance Calculators](https://www.4devtools.com.br/ferramentas/trabalhistas).
 * **[headroom-shield](https://github.com/WallisonWS/headroom-shield)** — Zero-dependency LLM context compressor (60–95% token reduction) with a Stage-0 OWASP prompt-injection shield, reversible PII/LGPD vault, SQLite WAL CCR store, standalone MCP server, CIS-hardened Dockerfile, and Google Gemini / Azure OpenAI examples. ([live studio](https://wallisonws.github.io/headroom-shield/))
 * **[cloud-iam-zero-trust](https://github.com/WallisonWS/cloud-iam-zero-trust)** — Multi-cloud IAM privilege escalation auditor for Google Cloud (GCP), Microsoft Azure (Entra/RBAC), and AWS, generating Sentinel KQL, Google SecOps YARA-L 2.0, Azure Bicep, and Terraform templates. ([live studio](https://wallisonws.github.io/cloud-iam-zero-trust/))
 * **[aegis-llm-guard](https://github.com/WallisonWS/aegis-llm-guard)** — OWASP Top 10 for LLM prompt-injection firewall paired with a client-side reversible LGPD/PII redaction vault in Python and JavaScript. ([live playground](https://wallisonws.github.io/aegis-llm-guard/))
@@ -99,4 +102,6 @@ Outside work, I turn repetitive engineering, data, and security problems into fr
 
 ---
 
-<sub>Brazil · Open to Systems Analysis, Cloud Security &amp; Open-Source collaborations worldwide · <a href="mailto:wallisonoficial85@gmail.com">wallisonoficial85@gmail.com</a> · <a href="https://wallison-dev.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/osintpaw/">LinkedIn</a> · <a href="https://github.com/sponsors/WallisonWS">Sponsor</a></sub>
+<sub>Brazil · Open to Systems Analysis, Cloud Security &amp; Open-Source collaborations worldwide · <a href="mailto:wallisonoficial85@gmail.com">wallisonoficial85@gmail.com</a> · <a href="https://www.4devtools.com.br/"><b>4DevTools (180+ Free Tools)</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://www.4devtools.com.br/">4DevTools</a> · <a href="https://wallison-dev.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/osintpaw/">LinkedIn</a> · <a href="https://github.com/sponsors/WallisonWS">Sponsor</a></sub>
