@@ -5,6 +5,8 @@
   <br /><br />
   <a href="https://wallisonws.github.io/WallisonWS/?lang=pt"><b>Hub 3D Interativo (Three.js)</b></a>
   &nbsp;·&nbsp;
+  <a href="https://www.4devtools.com.br/"><b>4DevTools (180+ Ferramentas Grátis)</b></a>
+  &nbsp;·&nbsp;
   <a href="https://wallison-dev.vercel.app/">Portfólio</a>
   &nbsp;·&nbsp;
   <a href="https://www.linkedin.com/in/osintpaw/">LinkedIn</a>
@@ -28,6 +30,7 @@ No tempo livre transformo problemas reais de sistemas, dados e segurança em fer
 
 ### Projetos em Destaque
 
+* **[4DevTools](https://www.4devtools.com.br/)** — Portal brasileiro 100% gratuito e sem cadastro com **180+ utilitários online** rodando em Cloudflare Workers (Next.js + `vinext`, Workers AI & KV): [Central Dev, IA & Cyber](https://www.4devtools.com.br/ferramentas/dev-ia), [Suíte PDF & Imagens Privadas](https://www.4devtools.com.br/ferramentas/pdf) e [Calculadoras Trabalhistas & MEI 2027](https://www.4devtools.com.br/ferramentas/trabalhistas).
 * **[headroom-shield](https://github.com/WallisonWS/headroom-shield)** — Compressor de contexto LLM sem dependências (60–95% menos tokens) com escudo Stage-0 contra Prompt Injection (OWASP), cofre reversível LGPD/PII, CCR em SQLite WAL, servidor MCP, Dockerfile endurecido (CIS) e exemplos para Google Gemini e Azure OpenAI. ([abrir studio](https://wallisonws.github.io/headroom-shield/))
 * **[cloud-iam-zero-trust](https://github.com/WallisonWS/cloud-iam-zero-trust)** — Auditor IAM multi-cloud para Google Cloud (GCP), Microsoft Azure (Entra/RBAC) e AWS, com exportação pronta de Microsoft Sentinel KQL, Google SecOps YARA-L 2.0, Azure Bicep e Terraform. ([abrir studio](https://wallisonws.github.io/cloud-iam-zero-trust/))
 * **[aegis-llm-guard](https://github.com/WallisonWS/aegis-llm-guard)** — Firewall OWASP Top 10 para LLMs integrado a um cofre reversível local para mascaramento de PII/LGPD em Python e JavaScript. ([abrir playground](https://wallisonws.github.io/aegis-llm-guard/))
@@ -99,4 +102,6 @@ No tempo livre transformo problemas reais de sistemas, dados e segurança em fer
 
 ---
 
-<sub>Brasil · Aberto a colaborações em Análise de Sistemas, Segurança Cloud/IA &amp; Open Source · <a href="mailto:wallisonoficial85@gmail.com">wallisonoficial85@gmail.com</a> · <a href="https://wallison-dev.vercel.app/">Portfólio</a> · <a href="https://www.linkedin.com/in/osintpaw/">LinkedIn</a> · <a href="https://github.com/sponsors/WallisonWS">Apoiar</a></sub>
+<sub>Brasil · Aberto a colaborações em Análise de Sistemas, Segurança Cloud/IA &amp; Open Source · <a href="mailto:wallisonoficial85@gmail.com">wallisonoficial85@gmail.com</a> · <a href="https://www.4devtools.com.br/"><b>4DevTools (180+ Ferramentas Grátis)</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://www.4devtools.com.br/">4DevTools</a> · <a href="https://wallison-dev.vercel.app/">Portfólio</a> · <a href="https://www.linkedin.com/in/osintpaw/">LinkedIn</a> · <a href="https://github.com/sponsors/WallisonWS">Apoiar</a></sub>
